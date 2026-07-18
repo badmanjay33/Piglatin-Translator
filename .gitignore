@@ -1,0 +1,6 @@
+# Virtual environment and IDE folders
+.venv/
+.idea/
+
+# Environment variables
+.env
