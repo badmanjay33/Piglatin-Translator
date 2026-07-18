@@ -1,15 +1,15 @@
-vowels = ['a', 'e', 'i', 'o', 'u']
+vowels: list[str] = ['a', 'e', 'i', 'o', 'u']
 
-def piglatin_translator(word):
+def piglatin_translator(word: str) -> str:
     # Vowels
     if word[0] in vowels:
         return word + 'way'
 
     # 'Qu' exception
-    consonants = ''
+    consonants: str = ''
     if 'qu' in word:
-        index = word.find('qu')
-        i = 0
+        index: int = word.find('qu')
+        i: int = 0
         while i < len(word):
             if i == index:
                 consonants += word[index: index + 2]
@@ -35,4 +35,3 @@ def piglatin_translator(word):
 
         print(f'{word = } \n{consonants = }')
         return f'{word}{consonants}ay'
-
