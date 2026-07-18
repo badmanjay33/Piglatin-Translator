@@ -32,6 +32,4 @@ def piglatin_translator(word: str) -> str:
             else:
                 break
         word = word.removeprefix(consonants)
-
-        print(f'{word = } \n{consonants = }')
         return f'{word}{consonants}ay'
