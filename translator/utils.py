@@ -5,6 +5,24 @@ def piglatin_translator(word):
     if word[0] in vowels:
         return word + 'way'
 
+    # 'Qu' exception
+    consonants = ''
+    if 'qu' in word:
+        index = word.find('qu')
+        i = 0
+        while i < len(word):
+            if i == index:
+                consonants += word[index: index + 2]
+                i += 2
+                continue
+            if word[i] not in vowels:
+                consonants += word[i]
+                i += 1
+            else:
+                break
+        word = word.removeprefix(consonants)
+        return f'{word}{consonants}ay'
+
     # Consonants
     elif word[0] not in vowels:
         consonants = ''
