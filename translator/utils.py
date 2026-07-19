@@ -25,21 +25,24 @@ def piglatin_translator(word: str) -> str:
         word = word.removeprefix(consonants)
         return f'{word}{consonants}ay'
 
-    # 'Y' exception
-    if 'y' in word:
+    # 'y' exception
+    failed_y_exception = False
+    if 'y' in word and 'y' != word[0]:
+        consonants: str = ''
         index: int = word.find('y')
-        prefix: str = (word[:index])
-        for letter in word[:index]:
-            if letter not in vowels:
-                consonants += letter
-            else:
+        i: int = 0
+        while i < index:
+            if word[i] in vowels:
+                failed_y_exception = True
                 break
-        word = word.removeprefix(prefix)
-        print(consonants, word)
-        return f'{word}{consonants}ay'
+            else:
+                consonants += word[i]
+                i += 1
+    else:
+        failed_y_exception = True
 
     # Consonants
-    elif word[0] not in vowels:
+    if word[0] not in vowels and failed_y_exception:
         consonants = ''
         for letter in word:
             if letter not in vowels:
@@ -48,6 +51,9 @@ def piglatin_translator(word: str) -> str:
                 break
         word = word.removeprefix(consonants)
         return f'{word}{consonants}ay'
+
+    return f"{word[index:]}{consonants}{'ay'}"
+
 
 def input_validator(text: str) -> str:
     translated_words: list[str] = []
@@ -84,3 +90,37 @@ def input_validator(text: str) -> str:
             translated_words.append(piglatin_translator(word))
 
     return ' '.join(translated_words)
+
+
+if __name__ == '__main__':
+    test_words = {
+        # SCENARIO 1: 'Y' is the vowel (The Catcher MUST grab these)
+        "rhythm": "ythmrhay",
+        "fly": "yflay",
+        "myth": "ythmay",
+        "gym": "ymgay",
+        "psychology": "ychologypsay",
+
+        # SCENARIO 2: 'Y' is at the start (The Catcher MUST ignore these)
+        "yellow": "ellowyay",
+        "youth": "outhyay",
+        "yawn": "awnyay",
+
+        # SCENARIO 3: Standard vowel comes first (The Catcher MUST ignore these)
+        "play": "ayplay",
+        "say": "aysay",
+        "mayor": "ayormay",
+        "beyond": "eyondbay",
+
+        # STANDARD RULES (Just to make sure nothing else broke!)
+        "apple": "appleway",  # Starts with vowel
+        "quiet": "ietquay",  # 'qu' exception
+        "square": "aresquay",  # 'qu' exception with consonants before it
+        "glove": "oveglay"  # Standard consonant cluster
+    }
+
+    for word in test_words:
+        print(f'{piglatin_translator(word)}: {test_words[word]} ans: ', end='')
+        print('yes' if piglatin_translator(word) == test_words[word] else 'no')
+
+    #print(piglatin_translator('glove'))
