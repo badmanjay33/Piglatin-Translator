@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+</head>
+<body>
+    <h1>Pig Latin Translator</h1>
+
+    <form method="POST">
+
+        {% if translated_text %}
+        {{ translated_text }}
+        {% endif %}
+
+        {% csrf_token %}
+        <input type="text" name="original_text" value="{{ original_text }}">
+        <input type="submit" value="Translate">
+    </form>
+
+</body>
+</html>
