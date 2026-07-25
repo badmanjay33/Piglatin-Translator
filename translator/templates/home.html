@@ -1,22 +1,45 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Index</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speak Piggy | Translate to Pig Latin!</title>
+
+    <link rel="stylesheet" href="{% static 'translator/styles.css' %}">
 </head>
 <body>
-    <h1>Pig Latin Translator</h1>
 
-    <form method="POST">
+    <header class="speak-piggy-header">
+        <div class="header-logo">Speak Piggy</div>
+    </header>
 
-        {% if translated_text %}
-        {{ translated_text }}
-        {% endif %}
+    <main class="translator-main">
 
-        {% csrf_token %}
-        <input type="text" name="original_text" value="{{ original_text }}">
-        <input type="submit" value="Translate">
-    </form>
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="translate-interface">
+
+                <div class="piggy-box-wrapper input-area">
+                    <div class="piggy-box-inner">
+                        <textarea name="original_text" placeholder="Type English here..." required>{{ original_text }}</textarea>
+                    </div>
+                </div>
+
+                <div class="arrow-gap">🔁</div>
+
+                <div class="piggy-box-wrapper output-area">
+                    <div class="piggy-box-inner">
+                        <div class="result-content">{% if translated_text %}{{ translated_text }}{% endif %}</div>
+                    </div>
+                </div>
+            </div>
+
+            <input type="submit" value="Translate" class="translate-btn">
+        </form>
+
+    </main>
 
 </body>
 </html>
